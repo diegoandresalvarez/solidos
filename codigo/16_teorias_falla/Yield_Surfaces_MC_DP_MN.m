@@ -81,6 +81,7 @@ text(10, 10, 10, 'eje hidrostático');
 
 axis equal tight
 box on
+grid on
 
 function rho = rho_von_mises(fy, m, n)
     %% se utiliza la ecuación ((*\ref{eq:frhotxi_fy}*))
@@ -124,24 +125,30 @@ function rho = rho_matsuoka_nakai(th_, xi, c, phi, m, n)
     cos3theta = cosd(3*th_);
     for i = 1:m
         for j = 1:6*n-5
+            % se calculan los coeficientes c0 y c2 ((*\ref{eq:coef_c1c2c3c4_MN}*))
+            c0 =  sqrt(3)*(kMN - 9)*(xi(i,j) - sqrt(3)*s0)^3/9;
+            c2 = -sqrt(3)*(kMN - 3)*(xi(i,j) - sqrt(3)*s0)/6;
+
+            % se corrigen los errores de cálculo en los coeficientes
+            if abs(c0) < 1e-9, c0 = 0; end
+            if abs(c2) < 1e-9, c2 = 0; end
+
             if abs(cos3theta(j)) < 1e-9 % ecuación ((*\ref{eq:rho_MN_cos3t_0}*))
-                rho(i,j) = sqrt((2*(kMN-9))/(3*(kMN-3)))*...
-                                                abs(xi(i,j)-sqrt(3)*s0); 
+                rho(i,j) = sqrt(-c0/c2);
             else
-                % se calculan los coeficientes ((*\ref{eq:coef_c1c2c3c4_MN}*))
-                c0 =  sqrt(3)*(kMN - 9)*(xi(i,j) - sqrt(3)*s0)^3/9;
-                c2 = -sqrt(3)*(kMN - 3)*(xi(i,j) - sqrt(3)*s0)/6;
+                % se calcula el coeficiente c3 ((*\ref{eq:coef_c1c2c3c4_MN}*))
                 c3 =  sqrt(6)*kMN*cos3theta(j)/18;
-                % se corrigen los errores de cálculo en los ceros
-                if abs(c0) < 1e-9, c0 = 0; end
-                if abs(c2) < 1e-9, c2 = 0; end
-                sol = roots([c3 c2 0 c0]); % raíces del polinomio ((*\ref{eq:MatsuokaNakai_pol1}*))
+
+                % se calculan las raíces del polinomio ((*\ref{eq:MatsuokaNakai_pol1}*))
+                sol = roots([c3 c2 0 c0]);
     
                 % como rho debe ser un número mayor o igual a cero, se 
                 % desechan las raíces negativas
                 sol(sol < 0) = NaN;
     
-                % y de las raíces que quedan se escoge la menor
+                % y de las raíces que quedan se escoge la menor, ya que
+                % sería el valor de rho mas pequeño que produciría la
+                % rotura del material
                 rho(i,j) = min(sol, [], 'omitnan');
             end
         end
