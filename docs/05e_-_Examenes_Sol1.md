@@ -51,7 +51,7 @@ Se harán cuatro preguntas:
 * Una de ellas será de programación de computadores. 
 * Capítulo 16: desde la sección 16.7 hasta el final del capítulo (se incluyen todos los temas, incluso lo que no se enseñó en clase). Adicionalmente, se deben estudiar los códigos de programación asociados que se alojan en el repositorio de GitHub del curso, en la carpeta: 
   * [Códigos del capítulo 16](https://github.com/diegoandresalvarez/solidos/tree/master/codigo/16_teorias_falla)
-* Capítulo 15: Se evaluarán las secciones 15.1 a 15.5 (incluso lo que no se enseñó en clase). Adicionalmente, se deben estudiar los códigos de programación asociados que se alojan en el repositorio de GitHub del curso, en la carpeta: 
+* Capítulo 15: Se evaluarán las secciones 15.1 a 15.7 (incluso lo que no se enseñó en clase). Adicionalmente, se deben estudiar los códigos de programación asociados que se alojan en el repositorio de GitHub del curso, en la carpeta:
   * [Códigos del capítulo 15](https://github.com/diegoandresalvarez/solidos/tree/master/codigo/15_pandeo)
 
 
